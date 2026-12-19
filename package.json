@@ -1,0 +1,13 @@
+{
+  "name": "pingmrr",
+  "version": "0.1.0",
+  "description": "Multi-MoR revenue, churn, and failed-payment alerts for Slack, Discord, Telegram, and Email.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/pingmrr.test.mjs"
+  }
+}

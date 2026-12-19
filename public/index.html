@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PingMRR — Multi-MoR Revenue, Churn &amp; Failed-Payment Alerts</title>
+  <meta name="description" content="One Slack, Discord, Telegram, or Email feed for Stripe, Lemon Squeezy, Polar, Dodo Payments, Paddle, and Razorpay." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PingMRR</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#simulator">Live Simulator</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#early-access">Early Access</a>
+      </nav>
+      <div style="display:flex; gap:10px;">
+        <a href="/dashboard" class="btn btn-sm">Open Console</a>
+        <a href="#early-access" class="btn btn-primary btn-sm">Get Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Built for global SaaS founders using multiple MoRs</div>
+      <h1>Catch every sale, churn, and failed payment in <span style="color:var(--accent);">one feed.</span></h1>
+      <p class="lead">
+        Stop logging into 4 billing dashboards every morning. PingMRR connects read-only to
+        Stripe, Lemon Squeezy, Polar, Dodo Payments, Paddle, and Razorpay — and pings Slack,
+        Discord, Telegram, or Email the second money moves or a card fails.
+      </p>
+      <div class="hero-cta">
+        <a href="#simulator" class="btn btn-primary">Try Live Alert Simulator</a>
+        <a href="/dashboard" class="btn">Preview Founder Console</a>
+      </div>
+      <div class="provider-strip">
+        <span class="provider-chip">Stripe</span>
+        <span class="provider-chip">Lemon Squeezy</span>
+        <span class="provider-chip">Polar</span>
+        <span class="provider-chip">Dodo Payments</span>
+        <span class="provider-chip">Paddle</span>
+        <span class="provider-chip">Razorpay</span>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="section-header">
+        <h2>Try it in 5 seconds — no API keys needed</h2>
+        <p>Pick a billing provider and money event to preview the exact alert and normalized webhook output.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="card">
+          <div class="field">
+            <label for="sim-provider">Payment Provider</label>
+            <select id="sim-provider" class="select">
+              <option value="stripe">Stripe</option>
+              <option value="lemonsqueezy">Lemon Squeezy</option>
+              <option value="razorpay">Razorpay</option>
+              <option value="polar">Polar</option>
+              <option value="dodo">Dodo Payments</option>
+              <option value="paddle">Paddle</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sim-event">Money Event</label>
+            <select id="sim-event" class="select">
+              <option value="payment_failed">Failed Payment (Revenue at Risk)</option>
+              <option value="new_subscription">New Paid Subscription</option>
+              <option value="upgrade">Plan Upgrade</option>
+              <option value="subscription_cancelled">Cancellation / Churn</option>
+            </select>
+          </div>
+          <button id="sim-fire-btn" class="btn btn-primary" style="width:100%;">Fire Simulated Webhook</button>
+          <p style="font-size:0.8rem; color:var(--muted); margin:12px 0 0;">
+            Every failed-payment alert also generates a 1-click founder recovery email so you win back lost MRR fast.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="tabs" id="channel-tabs">
+              <button class="tab-btn active" data-tab="slack">Slack</button>
+              <button class="tab-btn" data-tab="discord">Discord</button>
+              <button class="tab-btn" data-tab="telegram">Telegram</button>
+              <button class="tab-btn" data-tab="recovery">Recovery Email</button>
+            </div>
+            <span id="sim-status" class="badge badge-green">Ready</span>
+          </div>
+
+          <div id="sim-preview" class="alert-preview">Click "Fire Simulated Webhook" to see a live multi-MoR alert.</div>
+
+          <div style="margin-top:14px;">
+            <div class="kpi-label" style="margin-bottom:6px;">Incoming Provider Webhook Payload (Normalized Automatically)</div>
+            <pre id="sim-raw" class="code-box">{ "hint": "Trigger an event on the left to inspect the raw payload." }</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="section-header">
+        <h2>One alert pays for a full year</h2>
+        <p>Zero BI bloat, zero AI token tax, zero access to move your funds.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-blue">Step 1 · 60 sec</span>
+          <h3 style="margin:10px 0 6px;">Paste your webhook URL</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+            Drop your unique PingMRR endpoint into Stripe, Lemon Squeezy, Polar, Dodo, Paddle, or Razorpay. All payloads are HMAC-verified.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-green">Step 2 · 30 sec</span>
+          <h3 style="margin:10px 0 6px;">Pick your feed</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+            Send real-time pings to Slack, Discord, Telegram, or Email — plus one combined morning digest across every product you own.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">Step 3 · Recover MRR</span>
+          <h3 style="margin:10px 0 6px;">Act before churn sticks</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+            Failed payment? PingMRR sends the customer email, retry invoice link, and a copy-ready recovery note in seconds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="section-header">
+        <h2>Simple pricing for bootstrapped founders</h2>
+        <p>ChartMogul costs $100+/mo. PingMRR starts at $0 and caps at $24/mo.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <span class="badge badge-blue">Free</span>
+            <div class="price-amount">$0<span>/mo</span></div>
+            <p style="color:var(--muted); font-size:0.9rem; margin:0;">For testing your first product.</p>
+            <ul class="feature-list">
+              <li>1 billing provider</li>
+              <li>Weekly combined digest</li>
+              <li>Email alerts</li>
+              <li>Recovery email templates</li>
+            </ul>
+          </div>
+          <a href="#early-access" class="btn">Start Free</a>
+        </div>
+
+        <div class="card price-card featured">
+          <div>
+            <span class="badge badge-green">Most Popular · Starter</span>
+            <div class="price-amount">$12<span>/mo</span></div>
+            <p style="color:var(--muted); font-size:0.9rem; margin:0;">For solo founders scaling past $500 MRR.</p>
+            <ul class="feature-list">
+              <li>Up to 3 providers (Stripe + MoRs)</li>
+              <li>Instant sale, churn &amp; failed-payment alerts</li>
+              <li>Daily morning digest</li>
+              <li>Slack + Discord + Telegram + Email</li>
+            </ul>
+          </div>
+          <a href="#early-access" class="btn btn-primary">Reserve 50% Off ($6/mo)</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <span class="badge badge-amber">Pro · Multi-Product</span>
+            <div class="price-amount">$24<span>/mo</span></div>
+            <p style="color:var(--muted); font-size:0.9rem; margin:0;">For portfolio operators &amp; SaaS agencies.</p>
+            <ul class="feature-list">
+              <li>Unlimited providers &amp; products</li>
+              <li>Unified multi-currency USD rollup</li>
+              <li>Custom routing per product</li>
+              <li>Priority setup &amp; export</li>
+            </ul>
+          </div>
+          <a href="#early-access" class="btn">Reserve Early Access</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="early-access" class="section">
+      <div class="card waitlist-box">
+        <span class="badge badge-green">Founder Early Access</span>
+        <h2 style="margin:10px 0 6px;">Get 50% off for life ($6/mo Starter)</h2>
+        <p style="margin:0; color:var(--muted);">
+          We're onboarding the first 25 indie founders across Stripe, Lemon Squeezy, Polar, Dodo, Paddle, and Razorpay.
+        </p>
+        <form id="waitlist-form">
+          <div class="waitlist-row">
+            <input id="wl-email" class="input" type="email" required placeholder="founder@yourapp.com" />
+            <select id="wl-mrr" class="select" style="max-width:190px;">
+              <option value="pre-revenue">Pre-revenue / Launching</option>
+              <option value="0-1k">$1 – $1k MRR</option>
+              <option value="1k-5k" selected>$1k – $5k MRR</option>
+              <option value="5k-25k">$5k – $25k MRR</option>
+              <option value="25k+">$25k+ MRR</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Join Early Access</button>
+          </div>
+          <div class="provider-checks">
+            <label><input type="checkbox" name="providers" value="stripe" checked /> Stripe</label>
+            <label><input type="checkbox" name="providers" value="lemonsqueezy" checked /> Lemon Squeezy</label>
+            <label><input type="checkbox" name="providers" value="polar" /> Polar</label>
+            <label><input type="checkbox" name="providers" value="dodo" /> Dodo</label>
+            <label><input type="checkbox" name="providers" value="paddle" /> Paddle</label>
+            <label><input type="checkbox" name="providers" value="razorpay" /> Razorpay</label>
+          </div>
+          <div id="wl-status" class="status-msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      PingMRR · Read-only webhook alerts for indie SaaS &amp; multi-product founders · <a href="/dashboard" style="color:var(--accent);">Open Founder Console</a>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

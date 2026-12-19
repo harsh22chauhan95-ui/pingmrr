@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pingmrr
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "3080"
+      - key: DRY_RUN
+        value: "true"
+      - key: PINGMRR_DB_PATH
+        value: /app/data/pingmrr.sqlite
+      - key: ADMIN_TOKEN
+        generateValue: true

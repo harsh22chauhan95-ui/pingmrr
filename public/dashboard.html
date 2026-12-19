@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PingMRR — Founder Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">P</span>
+        <span>PingMRR Console</span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="mode-badge" class="badge badge-amber">DRY RUN</span>
+        <a href="/" class="btn btn-sm">Landing Page</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:32px 0;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <div>
+        <h1 style="margin:0; font-size:1.75rem; letter-spacing:-0.025em;">Unified Revenue Feed</h1>
+        <p style="margin:4px 0 0; color:var(--muted); font-size:0.92rem;">
+          All your billing providers, failed payments, and outbound alert channels in one place.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="dash-sim-provider" class="select" style="width:155px; padding:8px 10px;">
+          <option value="stripe">Stripe</option>
+          <option value="lemonsqueezy">Lemon Squeezy</option>
+          <option value="razorpay">Razorpay</option>
+          <option value="polar">Polar</option>
+          <option value="dodo">Dodo Payments</option>
+          <option value="paddle">Paddle</option>
+        </select>
+        <select id="dash-sim-event" class="select" style="width:170px; padding:8px 10px;">
+          <option value="payment_failed">Failed Payment</option>
+          <option value="new_subscription">New Subscription</option>
+          <option value="upgrade">Upgrade</option>
+          <option value="subscription_cancelled">Cancellation</option>
+        </select>
+        <button id="dash-sim-btn" class="btn btn-primary btn-sm">+ Simulate Live Event</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="card">
+        <div class="kpi-label">Total Unified MRR</div>
+        <div id="kpi-mrr" class="kpi-value">—</div>
+        <div id="kpi-delta" class="kpi-sub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Failed at Risk</div>
+        <div id="kpi-failed" class="kpi-value" style="color:var(--danger);">—</div>
+        <div id="kpi-failed-sub" class="kpi-sub">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Recovered MRR</div>
+        <div id="kpi-recovered" class="kpi-value" style="color:var(--accent);">—</div>
+        <div class="kpi-sub">Marked won-back</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Waitlist Signups</div>
+        <div id="kpi-waitlist" class="kpi-value">—</div>
+        <div class="kpi-sub">Early-access leads</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:1rem;">Daily Morning Digest Preview</h3>
+          <button id="copy-digest-btn" class="btn btn-sm">Copy Digest</button>
+        </div>
+        <pre id="digest-box" class="code-box" style="max-height:240px; white-space:pre-wrap;">Loading...</pre>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:1rem;">Connect Outbound Alert Channel</h3>
+        <form id="channel-form">
+          <div style="display:grid; grid-template-columns:130px 1fr; gap:8px; margin-bottom:8px;">
+            <select id="ch-kind" class="select">
+              <option value="slack">Slack</option>
+              <option value="discord">Discord</option>
+              <option value="telegram">Telegram</option>
+              <option value="email">Email (Resend)</option>
+            </select>
+            <input id="ch-label" class="input" placeholder="e.g. #revenue-alerts" />
+          </div>
+          <input id="ch-target" class="input" placeholder="Webhook URL, Telegram chat_id, or email" style="margin-bottom:8px;" required />
+          <input id="ch-extra" class="input" placeholder="Optional: Telegram bot token or Resend API key" style="margin-bottom:10px;" />
+          <button type="submit" class="btn btn-primary btn-sm">Save Channel</button>
+          <span id="ch-status" style="margin-left:10px; font-size:0.84rem; color:var(--muted);"></span>
+        </form>
+        <div id="channels-list" style="margin-top:12px; font-size:0.85rem; color:var(--muted);"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 10px; font-size:1rem;">Webhook Ingest URLs (Copy into each billing provider)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Type</th>
+              <th>Webhook URL</th>
+              <th>HMAC Signing</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="webhooks-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1rem;">Recent Billing Events &amp; Failed-Payment Recovery</h3>
+        <span id="toast-msg" style="font-size:0.84rem; color:var(--accent);"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Event</th>
+              <th>Product / Plan</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="events-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
